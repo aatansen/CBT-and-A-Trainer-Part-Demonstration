@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Student Information</title>
+  </head>
+  <body>
+    <h2>Total Students: {{ students|length }}</h2>
+
+    {% for student in students %}
+      <hr />
+      <h3>{{ student.name|title }}</h3>
+      <p>ID: {{ student.id }}</p>
+      <p>Department: {{ student.department|upper }}</p>
+      <p>CGPA: {{ student.cgpa|floatformat:2 }}</p>
+      <p>Admission Date: {{ student.admission_date|date:'d F, Y' }}</p>
+    {% endfor %}
+  </body>
+</html>
